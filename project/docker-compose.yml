@@ -1,0 +1,33 @@
+services:
+  app:
+    build: .
+    container_name: app
+    ports:
+      - 8080:8888
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:oracle:thin:@oracle:1521/XEPDB1
+      - SPRING_DATASOURCE_USERNAME=springboot
+      - SPRING_DATASOURCE_PASSWORD=java1234
+    depends_on:
+      - oracle
+    restart: unless-stopped
+    
+  oracle:
+    image: gvenzl/oracle-xe:18
+    container_name: oracle
+    ports:
+      - "1522:1521"
+      - "5551:5550"
+    environment:
+      - ORACLE_PASSWORD=java1234
+      - APP_USER=springboot
+      - APP_USER_PASSWORD=java1234
+      - ORACLE_CHARACTERSET=AL32UTF8
+      - TZ=Asia/Seoul
+    volumes:
+      - docker-data:/opt/oracle/oradata
+      - ./script:/container-entrypoint-initdb.d
+    restart: unless-stopped
+    
+volumes:
+  docker-data: 

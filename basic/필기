@@ -1,0 +1,65 @@
+Spring Boot
+- spring 프로젝트 중 하나
+- 기존 스프링 환경
+- 생성 + 설정 > 초기 설정과 관련된 많은 부분을 자동화
+- + spirng Initialzr
+
+Spring vs Spring Boot 동작 방식
+- Spring > 프로젝트를 톰캣에 등록 > 톰캣을 통해서 실행
+- Spring Boot > 독룁된 자바 프로그램 > 프로그램 내부에 톰캣을 내장
+
+루트 패키지 > 000Application.java > project명으로 항상 생성됨
+
+Spring Boot 프로젝트 구조
+- src/main/java
+	> 이전과 동일 > 자바 소스 폴더 > 패키지 or 파일
+	> com.test.basic > BeginApplication > 메인 클래스(main 메서드)
+	- @SpringBootApplication BeginApplication > 스프링의 <context:component-scan base-package="com.project.trip" /> 같은 역할
+		> 메인 클래스의 패키지 + 하위 패키지 > 스캔 역할
+		
+- src/main/resources
+	- 스프링 자원
+	- templates
+		- 이전의 views 폴더 역할
+		- 뷰 파일을 저장
+	- static
+		- 정적 자원(HTML,CSS,JavaScript, 이미지 등..)
+		- 이전의 webapp > resources 역할
+	- application.properties
+	- application.yaml(=application.yml)
+		- 스프링 부트 or 내장 톰캣 > 설정 파일
+
+- src/test/java
+	- 단위 테스트
+- build.gradle
+	- Gradle 설정 파일
+	- Maven의  pom.xml 파일과 같은 역할
+
+애플리케이션 배포
+1. Servlet/JSP or Spring Legacy
+	- war 패키징
+	- AWS EC2에 톰캣 먼저 설치
+	- war > 복사 > 톰캣의 webapps 폴더
+	- 톰캣 재시작
+	
+2. Spring Boot
+	- war 패키징 > 1번 동일
+	
+3. Spring Boot
+	- Jar 패키징
+	- Jar > 복사 > AWS EC2
+	- Jar를 직접 실행	
+	
+남은 진도
+1. 스프링 부트
+	1. Spring Boot + JSP
+	2. + MyBatis
+	3. JSP > Thymeleaf
+	4. JPA
+	5. Security
+2. 도커
+	6. OAuth2
+3. CI/CD
+	7. JWT(어려움)
+
+

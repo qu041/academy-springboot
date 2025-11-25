@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Thymeleaf</title>
+	<link rel="stylesheet" href="http://bit.ly/3WJ5ilK" />
+</head>
+<body>
+	<!-- m5.html -->
+	<h1>콘텐츠 조작</h1>
+	
+	<!--/*  
+		<태그>내용물</태그>
+		- PCDATA 조작
+		- 자식태그 조작
+		- innerText(textContent)
+		- innerHTML
+		
+		Thymeleaf Text
+		1. th:text
+			- escaped text
+			- innerText
+		
+		2. th:utext
+			- unescaped text
+			- innerHTML
+			
+		3. 인라인 출력
+			- th:inline="text" //default
+			- th:inline="javascript"
+			- th:inline + [[]] > th:text
+			- th:inline + [()] > th:utext
+		
+	*/-->
+	<div th:text="${txt1}"></div>
+	<div th:inline="text">[[${txt1}]]</div>
+	<div>[[${txt1}]]</div>
+	<div th:utext="${txt1}"></div>
+	
+	<hr>
+	<div th:text="${txt2}"></div>
+	<div th:utext="${txt2}"></div>
+	<div>[[${txt2}]]</div>
+	<div>[(${txt2})]</div>
+	
+	<hr>
+	<div th:text="'<input type=text>'"></div>
+	<div th:utext="'<input type=text>'"></div>
+	
+	<hr>
+	
+	<div id="list"></div>
+	
+	<script th:inline="text">
+		
+		//자바스크립트가 컨트롤러가 건내준 값을 사용하는 상황
+		let num1 = [[${num}]];
+		//alert(num1);
+		let name1 = '[[${name}]]';
+		//alert(name);
+		
+		let dto1 = '[[${dto}]]';
+		let map1 = '[[${map}]]';
+		let names1 = '[[${names}]]';
+		let list1 = '[[${list}]]';
+		
+	</script>
+	
+	<script th:inline="javascript">
+		let num2 = [[${num}]];
+		let name2 = [[${name}]];
+		//alert(name2);
+		
+		let dto2 = [[${dto}]];
+		//alert(dto2.age);
+		
+		let map2 = [[${map}]];
+		//alert(map2.yellow);
+		
+		let names2 = [[${names}]];
+		
+		let list2 = [[${list}]];
+		
+		const list = document.getElementById('list');
+		
+		list2.forEach(dto => {
+			list.innerHTML += `
+				<div>${dto.seq} - ${dto.name}(${dto.age}) - ${dto.address}</div>
+			`;
+		});
+		
+	</script>
+	
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

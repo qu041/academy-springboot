@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: project
+
+  #JDBC (HikariCP) 설정
+  datasource:
+    driver-class-name: oracle.jdbc.OracleDriver
+    url: jdbc:oracle:thin:@localhost:1521/xe
+    username: springboot
+    password: java1234
+
+  #JPA 설정
+  jpa:
+    database: oracle
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: true # 콘솔 로그에 SQL 출력
+    properties:
+      hibernate:
+        format-sql: true # 콘솔 로그 포맷 변경
+        highlight_sql: true # SQL 색상 추가
+
+
+
+server:
+  port: 8888
+  #디비에 넣는값 로그 찍기
+logging:
+  level:
+    org:
+      hibernate:
+        sql: debug
+        orm:
+          jdbc:
+            bind: trace

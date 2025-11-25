@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Thymeleaf</title>
+	<link rel="stylesheet" href="http://bit.ly/3WJ5ilK" />
+</head>
+<body>
+	<!-- m1.html -->
+	<h1>Thymeleaf</h1>
+	<!--
+		JSP: 독립 실행 불가능
+		Thymeleaf: 독립 실행 불가능		
+	-->
+	<h2></h2>변수 표현식</h>
+	
+		<div>단일값: ${count}</div>
+		<div th:text="${count}">단일값: </div>
+		<div th:text="${name}">단일값: </div>
+		<div th:text="강아지상수">단일값: </div>
+		<div th:text="'123 상수'">단일값: </div>
+		
+		<hr>
+		
+		<div>숫자: 100</div>
+		<div>이름: 강아지</div>
+		
+		<div th:text="${name}">이름: 강아지</div>
+		<div th:text="'이름: ' + ${name}"></div>
+		<div>이름: <span th:text="${name}"></span></div>
+		
+		<hr>
+		<h1>객체 출력</h1>
+		<ul>
+			<li th:text="${dto.seq}"></li>
+			<li th:text="${dto.name}"></li>
+			<li th:text="${dto.age}"></li>
+			<li th:text="${dto.address}"></li>
+			<li th:text="${dto.gender}"></li>
+		</ul>
+		
+		<hr>
+		<h2>HashMap 출력</h2>
+		<ul>
+			<li th:text="${map.red}"></li>
+			<li th:text="${map.get('red')}"></li>
+			<li th:text="${map['red']}"></li>
+			<li th:text="${map.blue}"></li>
+			<li th:text="${map.yellow}"></li>
+		</ul>
+		
+		<hr>
+		<h2>2. Selection Variable Expression, 선택 변수 표현식</h2>
+		<ul th:object="${dto}">
+			<li th:text= "*{seq}"></li>
+			<li th:text= "*{name}"></li>
+			<li th:text= "*{age}"></li>
+			<li th:text= "*{address}"></li>
+			<li th:text= "*{gender}"></li>
+		</ul>
+		<ul th:object="${map}">
+			<li th:text= "*{red}"></li>
+			<li th:text= "*{yellow}"></li>
+			<li th:text= "*{blue}"></li>
+		</ul>
+		
+		
+		
+</body>
+</html>

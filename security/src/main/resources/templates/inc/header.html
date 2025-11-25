@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+	<meta charset="UTF-8">
+	<title>Security</title>
+	<link rel="stylesheet" href="http://bit.ly/3WJ5ilK" />
+</head>
+<body>
+	<!-- header.html -->
+	<header th:fragment="header">
+		<h1>Spring Boot <small>Security</small></h1>
+		<ul>
+            <li><a href="/">Index</a></li>
+            <th:block sec:authorize="isAnonymous()">
+            <li><a href="/join">Join</a></li>
+            <li><a href="/login">Login</a></li>
+            </th:block>
+
+            <th:block sec:authorize="isAuthenticated()">
+            <li><a href="/member">Member</a></li>
+            <li><a href="/logout">Logout</a></li>
+            </th:block>
+            <th:block sec:authorize="hasRole('ADMIN')">
+            <li><a href="/admin">Admin</a></li>
+            </th:block>
+		</ul>
+	</header>
+	<h2>Template</h2>
+	<p>콘텐츠</p>
+
+
+</body>
+</html>

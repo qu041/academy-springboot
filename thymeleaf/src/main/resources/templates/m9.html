@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Thymeleaf</title>
+	<link rel="stylesheet" href="http://bit.ly/3WJ5ilK" />
+</head>
+<body>
+	<!-- m9.html -->
+	<h1>Thymeleaf Fragment</h1>
+	
+	<div th:insert="~{inc/sub1.html}"></div>
+	<div th:replace="~{inc/sub1.html}"></div>
+	
+	<hr>
+	<div th:insert="~{inc/sub1.html}"></div>
+	<div th:insert="~{inc/sub1}"></div>
+	<div th:insert="inc/sub1"></div>
+	
+	<hr>
+	
+	<div th:insert="~{inc/sub2.html}"></div>
+	
+	<hr>
+	
+	<div th:insert="~{inc/sub2.html :: tel}"></div>
+	
+	<hr>
+	
+	<!-- <div th:replace="~{inc/sub2.html :: title}"></div> -->
+	
+	<hr>
+	
+	<div th:replace="~{inc/sub2.html :: title('게시판','목록보기')}"></div>
+	<div th:replace="~{inc/sub2.html :: title('회원','가입하기')}"></div>
+	
+	<!-- 
+		
+		타일즈
+		- 조각 페이지
+		- 템플릿
+		
+		
+	 -->
+	
+	
+</body>
+</html>

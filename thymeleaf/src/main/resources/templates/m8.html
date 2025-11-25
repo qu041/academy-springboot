@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Thymeleaf</title>
+	<link rel="stylesheet" href="http://bit.ly/3WJ5ilK" />
+</head>
+<body>
+	<!-- m8.html -->
+	<h1>제어 속성</h1>
+	
+	<!-- <c:if test="${seq > 0}">
+	<div>${seq}는 양수입니다.</div>
+	</c:if> -->
+	
+	
+	<div th:if="false"><span th:text="${seq}"></span>는 양수입니다.</div>
+	
+	<div th:if="${seq > 0}"><span th:text="${seq}"></span>는 양수입니다.</div>
+	
+	<div th:if="${seq > 0}" th:text="${seq} + '는 양수입니다.'"></div>
+	<div th:if="${seq > 0}" th:text="|${seq}는 양수입니다.|"></div>
+	
+	<div th:if="${seq > 0}">[[${seq}]]는 양수입니다.</div>
+	
+	<hr>
+	
+	<div th:if="${seq > 0}">양수입니다.</div>
+	<div th:if="${seq < 0}">음수입니다.</div>
+	<div th:if="${seq == 0}">0입니다.</div>
+	
+	<hr>
+	
+	<div th:if="${seq > 0}">양수입니다.</div>
+	<div th:unless="${seq > 0}">0 또는 음수입니다.</div>
+	
+	<hr>
+	
+	<div th:switch="${mode}">
+		<div th:case="add">추가하기</div>
+		<div th:case="edit">수정하기</div>
+		<div th:case="del">삭제하기</div>
+		<div th:case="*">기타</div>
+	</div>
+	
+	<hr>
+	
+    <ul>
+        <li th:each="name : ${names}" th:text="${name}"></li>
+    </ul>
+    
+    <div th:each="name : ${names}" th:text="${name}"></div>
+    
+    <hr>
+    
+    <ul>
+    	<li th:each="dto: ${list}" th:text="${dto.name} + ':' + ${dto.age}"></li>
+    	<li th:each="dto: ${list}">[[${dto.name}]] : [[${dto.age}]]</li>
+    	<li th:each="dto: ${list}" th:text="|${dto.name}: ${dto.age}|"></li>
+    </ul>
+	
+	<hr>
+	
+	<div th:each="num: ${#numbers.sequence(1,10)}" th:text="${num}">메롱</div>
+	
+	<hr>
+	
+	<!--/*  
+		1. 타임리프의 대부분의 기능은 'th:속성'이다.
+		2. 유일하게 타임리프 태그가 1개 있다.
+			- <th:block>
+			-HTML 의 <div>와 같은 역할 > 아무 의미 없음
+	*/-->
+	
+	<div th:if="${seq>0}">10은 양수입니다</div>
+	<div th:if="${seq<=0}">10은 양수가 아닙니다.</div>
+	
+	<th:block th:if="${seq>0}">
+	<div>10은 양수입니다</div>
+	</th:block>
+	<th:block th:if="${seq<=0}">
+	<div>10은 양수가 아닙니다.</div>
+	</th:block>
+	
+	<hr>
+	
+	<h3>홍길동</h3>
+	<ul>
+		<li>나이</li>
+		<li>주소</li>
+		<li>성별</li>
+	</ul>
+	
+	<hr>
+	
+	<div th:each="dto: ${list}">
+	<h3 th:text="${dto.name}">홍길동</h3>
+	<ul>
+		<li th:text="${dto.age}">나이</li>
+		<li th:text="${dto.address}">주소</li>
+		<li th:text="${dto.gender}">성별</li>
+	</ul>
+	</div>
+	
+	<hr>
+	
+	<th:block th:each="dto: ${list}" th:object="${dto}">
+	<h3 th:text="*{name}">홍길동</h3>
+	<ul>
+		<li th:text="*{age}">나이</li>
+		<li th:text="*{address}">주소</li>
+		<li th:text="*{gender}">성별</li>
+	</ul>
+	</th:block>
+
+    <hr>
+
+    <table>
+        <tr>
+            <th>번호</th>
+            <th>이름</th>
+            <th>나이</th>
+            <th>성별</th>
+            <th>인덱스</th>
+            <th>카운트</th>
+            <th>사이즈</th>
+            <th>even</th>
+            <th>odd</th>
+            <th>first</th>
+            <th>last</th>
+        </tr>
+        <!-- <c:forEach items="${list}" var="dto" varStatus="stat">  -->
+        <tr th:each="dto, status: ${list}" th:object="${dto}" th:style="${status.even} ? 'background-color:gold' : 'background-color:transparent'">
+            <td th:text="*{seq}"></td>
+            <td th:text="*{name}"></td>
+            <td th:text="*{age}"></td>
+            <td th:text="*{gender}"></td>
+            <td th:text="${status.index}"></td>
+            <td th:text="${status.count}"></td>
+            <td th:text="${status.size}"></td>
+            <td th:text="${status.even}"></td>
+            <td th:text="${status.odd}"></td>
+            <td th:text="${status.first}"></td>
+            <td th:text="${status.last}"></td>
+        </tr>
+    </table>
+	
+</body>
+</html>

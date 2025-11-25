@@ -1,0 +1,95 @@
+############################################
+# Java / Spring Boot
+############################################
+/bin/
+/out/
+/build/
+/target/
+/.gradle/
+/mvnw.cmd
+mvnw
+!gradle/wrapper/gradle-wrapper.jar
+
+# Logs
+*.log
+*.log.*
+logs/
+log/
+*.tmp
+
+# Spring Boot local config
+application-local.yml
+application-local.yaml
+
+# Environment files
+.env
+.env.*
+*.env
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+############################################
+# Docker
+############################################
+# Docker build output
+docker-data/
+docker/volumes/
+docker-compose.override.yml
+.dockerignore
+
+# Ignore all Docker logs
+**/docker-logs/
+**/*.pid
+
+# If your Dockerfile builds jar in build/libs
+build/libs/*.jar
+target/*.jar
+
+############################################
+# IDE
+############################################
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+### Eclipse / STS ###
+.metadata/
+.classpath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+### VSCode ###
+.vscode/
+
+############################################
+# Node (if using React/Vue/Next for front)
+############################################
+node_modules/
+dist/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+############################################
+# Kotlin specific (if used)
+############################################
+*.kotlin_module
+
+############################################
+# Others
+############################################
+*.war
+*.jar
+*.zip
+*.tar
+*.gz
+*.class
+

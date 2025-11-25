@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Security</title>
+    <link rel="stylesheet" href="http://bit.ly/3WJ5ilK" />
+</head>
+<body>
+<!-- list.html -->
+<h2>List <small>목록보기</small></h2>
+<table>
+	<tr>
+		<th>번호</th>
+		<th>데이터</th>
+		<th>숫자</th>
+	</tr>
+	<tr th:each="entity : ${list}" th:object="${entity}">
+		<td th:text="*{seq}"></td>
+		<td th:text="*{data}"></td>
+		<td th:text="*{num}"></td>
+	</tr>
+</table>
+
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Thymeleaf</title>
+	<link rel="stylesheet" href="http://bit.ly/3WJ5ilK" />
+	<style>
+		a {display: block; margin: 5px;}
+	</style>
+</head>
+<body>
+	<!-- m7.html -->
+	<h1>링크 표현식<small>링크 or 쿼리스트링</small></h1>
+	
+	<div>
+		<a href="/list.do?seq=10">이동하기</a>
+		<a href="/list.do?seq=${seq}">이동하기</a>
+	
+		<a th:href="'/list.do?seq=' + ${seq}">이동하기</a>
+		<a th:href="|/list.do?seq=${seq}|">이동하기</a>
+		
+		<a th:href="@{/list.do(seq=${seq})}">이동하기@</a>
+		
+		<!-- href="/list.do?seq10&mode=add -->
+		<a th:href="@{/list.do(seq=${seq}, mode=${mode})}">이동하기@@</a>
+		
+		<!-- href="/view.do?search=y&column=subject&word=자바" -->
+		<a th:href="@{/view.do(search=${map.search}, column=${map.column}, word=${map.word})}">이동하기</a>
+		
+		<hr>
+		
+		<a href="/board/10">글보기</a>
+		<a th:href="@{/board(seq=${seq})}">글보기(쿼리스트링)</a>
+		<a th:href="@{/board/{aaa}(aaa=${seq})}">글보기(패스변수)</a>
+</body>
+</html>

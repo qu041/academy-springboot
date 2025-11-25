@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: oauth2
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-name: google
+            client-id: 
+            client-secret: 
+            redirect-uri: http://localhost:8888/login/oauth2/code/google
+            authorization-grant-type: authorization_code
+            scope: profile,email
+
+  #JDBC (HikariCP) 설정
+  datasource:
+    driver-class-name: oracle.jdbc.OracleDriver
+    url: jdbc:oracle:thin:@localhost:1521/xe
+    username: springboot
+    password: java1234
+
+  #JPA 설정
+  jpa:
+    database: oracle
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: true # 콘솔 로그에 SQL 출력
+    properties:
+      hibernate:
+        format-sql: true # 콘솔 로그 포맷 변경
+        highlight_sql: true # SQL 색상 추가
+ 
+server:
+  port: 8888

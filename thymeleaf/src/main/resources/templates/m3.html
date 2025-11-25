@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Thymeleaf</title>
+	<link rel="stylesheet" href="http://bit.ly/3WJ5ilK" />
+</head>
+<body>
+	<!-- m3.html -->
+	<h1>연산자 <small>타임리프</small></h1>
+	
+		<!-- 타임리프 상수
+		String: 'hong','100','test'
+		number: 10 ,203, 3.14
+		Boolean: true, false
+		null : null
+		
+		타임리프 연산자= (=자바, EL) > 동일
+		- 산술연산자
+		- 비교연산자
+		- 논리연산자
+		- 삼항연산자
+	 -->
+	
+	<div>10 + 3 = 13</div>
+	<div><span th:text="${a}"></span> + <span th:text="${b}"></span>
+	= <span th:text="${a+b}"></span>
+	</div>
+	
+	<div th:text="${a+b}"></div>
+	<div th:text="${a} + ${b}"></div>
+	
+	<div th:text="${a + '+' + b + '=' + (a+b)}"></div>
+	<div th:text="${a} + '+' + ${b} + '=' + ${a+b}"></div>
+	
+	<!--/*  <div th:text="|${a} '+' ${b} '=' ${a+b}"></div> */-->
+	<div th:text="|${a} + ${b} = ${a+b}|"></div>
+	
+	<hr>
+	
+	<div th:text="${a} + ${b}"></div>
+	<div th:text="${a} - ${b}"></div>
+	<div th:text="${a} * ${b}"></div>
+	<div th:text="${a} / ${b}"></div>
+	<div th:text="${a} % ${b}"></div>
+	
+	<hr>
+	<div th:text="${a} > ${b}"></div>
+	<div th:text="${a} >= ${b}"></div>
+	<div th:text="${a} <= ${b}"></div>
+	<div th:text="${a} < ${b}"></div>
+	<div th:text="${a} == ${b}"></div>
+	<div th:text="${a} != ${b}"></div>
+	
+	<hr>
+	
+	<!-- <div th:text="true && true"></div> -->
+	<div th:text="true and true"></div>
+	<div th:text="true or true"></div>
+	<div th:text="not true"></div>
+	
+	<hr>
+	
+	<div th:text="${a} > 0 ? '양수' : '양수아님'"></div>
+	<div th:text="${a} > 0 ? '양수'"></div>
+	<div th:text="${a} < 0 ? '양수'">null 반환</div>
+	<div th:text="${a} < 0 ?: '양수'"></div>
+	<div th:text="${a} > 0 ?: '양수'"></div>
+	
+	<div th:text="${name} ? ${name} : '익명'"></div>
+	<div th:text="${name} ?: '익명'"></div>
+	<!-- ?: 엘비스 연산자  -->
+	
+	
+	
+	
+	
+</body>
+</html>

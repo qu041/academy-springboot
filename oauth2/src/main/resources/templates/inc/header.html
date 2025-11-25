@@ -1,0 +1,13 @@
+<header th:fragment="header">
+    <h1>Spring Boot <small>OAuth2</small></h1>
+    <ul>
+        <li><a href="/">index</a></li>
+        <th:block sec:authorize="isAnonymous()">
+            <li><a href="/login">로그인</a></li>
+        </th:block>
+        <th:block sec:authorize="isAuthenticated()">
+            <li><a href="/member">멤버</a></li>
+            <li><a href="/logout">로그아웃</a></li>
+        </th:block>
+    </ul>
+</header>

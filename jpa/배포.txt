@@ -1,0 +1,71 @@
+$ sudo apt-get update -y
+$ sudo apt-get upgrade -y
+
+JDK 17 설치
+$ sudo apt-get install -y openjdk-17-jdk
+$ java --version
+$ javac --version
+
+JDK 17 환경변수 설정
+$ sudo vi /etc/environment
+
+# 내용추가
+JAVA_HOME="/usr/lib/jvm/java-17-openjdk-amd64"
+
+# 저장 > esc > :wq
+
+#현재 세션에 바로 반영
+$ source /etc/environment
+
+$ echo $JAVA_HOME
+
+톰캣 설치하기
+$ sudo apt update
+
+$ sudo apt install tomcat10 tomcat10-admin
+
+톰캣 > JDK 경로인식
+$ sudo vi /etc/default/tomcat10
+
+# 추가 >i 
+JAVA_HOME="/usr/lib/jvm/java-17-openjdk-amd64"
+
+# :wq
+
+톰캣 시작/중지/상태확인
+$ sudo systemctl status tomcat10
+$ sudo systemctl start tomcat10
+$ sudo systemctl stop tomcat10
+$ sudo systemctl restart tomcat10
+
+# 권한 수정
+/var/lib/tomcat9/webapps/
+
+//755
+$ sudo chmod 777 /var/lib/tomcat9/webapps/
+
+
+# 톰캣 기본 포트 > 8080
+# 수정
+$ sudo vi /var/lib/tomcat9/conf/server.xml
+
+# war 압축 해제
+$ sudo systemctl restart tomcat9
+
+# 포그라운드 실행> 터미널 종료 > 프로그램 종료
+$ java -jar 자르이름.jar
+
+# 백그라운드 실행 > 데몬(Daemon), 서비스(Window)
+$ nohup java -jar thymeleaf.jar > application.log 2>&1 &
+
+# 애플리케이션 상태 확인
+$ ps -ef | grep java 
+
+# 로그 실시간 확인
+tail -f application.log / 빠져나오는거 컨트롤 c
+
+# 애플리케이션 중지
+$ kill -9 <pid> # 강제종료
+
+--스프링부트는  > jdk 환경설정만 하면됨 >톰캣 필요X
+--스프링부트는 수정시 전체 다시올려야함 레거시는 수정한 부분만 업로드 가능

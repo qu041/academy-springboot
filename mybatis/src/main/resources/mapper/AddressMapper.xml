@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.test.mybatis.mapper.AddressMapper">	
+	
+	<select id="time" resultType="string">
+		select sysdate from dual
+	</select>
+	
+	<select id="address" resultType="adto">
+		select * from tblAddress
+			order by seq asc
+	</select>
+	
+</mapper>
