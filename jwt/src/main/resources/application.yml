@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: jwt
+    
+  #JDBC (HikariCP) 설정
+  datasource:
+    driver-class-name: oracle.jdbc.OracleDriver
+    url: jdbc:oracle:thin:@localhost:1521/xe
+    username: springboot
+    password: java1234
+   
+  #JPA 설정
+  jpa:
+    database: oracle
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: true # 콘솔 로그에 SQL 출력
+    properties:
+      hibernate:
+        format-sql: true # 콘솔 로그 포맷 변경
+        highlight_sql: true # SQL 색상 추가
+  
+  #JWT 설정
+  #최대한 복잡하고 어렵게 만들기
+  jwt:
+    secret: 8c4e4864291b7781f90d884b4e6afdfd5634e16a3f1a55e8021b75097864ec36a2e4224279a2ee15b82f9896f38102811f26741ace50ba7971024f83020e44da
+    access-token-expiration: 60000 #1분
+    refresh-token-expiration: 604800000 #7일
+
+server:
+  port: 8888
+  #디비에 넣는값 로그 찍기 
+logging:
+  level:
+    org:
+      hibernate:
+        sql: debug
+        orm:
+          jdbc:
+            bind: trace
+  

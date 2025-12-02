@@ -92,4 +92,5 @@ yarn-error.log
 *.tar
 *.gz
 *.class
+team/
 
